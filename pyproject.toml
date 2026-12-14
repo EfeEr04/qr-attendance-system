@@ -1,0 +1,59 @@
+[project]
+name = "qr-attendance"
+version = "1.0.0"
+description = "QR code based employee check-in / check-out tracking with SQL Server, Flask and PyQt5."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Efe Eroğlu" }]
+dependencies = [
+    "flask>=3.1.3",
+    "pyodbc>=5.5.0",
+    "python-dotenv>=1.2.4",
+    "qrcode>=8.2",
+    "sqlalchemy>=2.1.10",
+    "waitress>=3.0.2",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "pyqt5>=5.15.11",
+]
+
+[project.scripts]
+qr-attendance-admin = "qr_attendance.cli:main"
+qr-attendance-web = "qr_attendance.web.server:main"
+qr-attendance-kiosk = "qr_attendance.desktop.qr_kiosk:main"
+qr-attendance-terminal = "qr_attendance.desktop.pin_terminal:main"
+qr-attendance-dashboard = "qr_attendance.desktop.dashboard:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qr_attendance"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "N"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+required-environments = [
+  "sys_platform == 'win32' and platform_machine == 'AMD64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
